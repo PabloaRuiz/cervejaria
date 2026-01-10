@@ -3,7 +3,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Beer, Hop, Wheat, Calendar, MapPin, Wine, Menu, X } from 'lucide-react';
+import { Beer, Hop, Wheat, Calendar, MapPin, Wine, Menu, X, Search, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useScroll } from '@/hooks/use-scroll';
 
@@ -100,52 +100,77 @@ const Header = () => {
           : "bg-transparent"
       )}
     >
-      <div className="container flex h-16 max-w-screen-2xl items-center justify-between">
-        <Link href="/" className={cn("flex items-center gap-2 font-headline text-xl font-bold transition-colors", !scrolled && "text-white")}>
-          <Beer className="h-7 w-7 text-primary" />
-          <span>Mineiro Cerveja</span>
-        </Link>
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
+      <div className="container flex h-16 max-w-screen-2xl items-center">
+        <div className="flex-1 flex justify-start">
+            <Link href="/" className={cn("flex items-center gap-2 font-headline text-xl font-bold transition-colors", !scrolled && "text-white")}>
+                <Beer className="h-7 w-7 text-primary" />
+                <span>Mineiro Cerveja</span>
+            </Link>
+        </div>
+
+        <nav className="hidden md:flex flex-1 justify-center items-center gap-8 text-sm font-medium">
           {navLinks.map(link => (
             <Link key={link.href} href={link.href} className={cn("transition-colors hover:text-primary", scrolled ? "text-foreground/80" : "text-white/90 hover:text-white")}>
               {link.label}
             </Link>
           ))}
         </nav>
-        <div className="md:hidden">
-            <Sheet>
-            <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className={cn("hover:bg-white/10", !scrolled && "text-white")}>
-                <Menu className="h-5 w-5" />
-                <span className="sr-only">Abrir menu</span>
-                </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="w-[280px]">
-                <div className="flex flex-col h-full">
-                <div className="flex items-center justify-between border-b pb-4">
-                    <Link href="/" className="flex items-center gap-2 font-headline text-lg font-bold">
-                    <Beer className="h-6 w-6 text-primary" />
-                    <span>Mineiro Cerveja</span>
-                    </Link>
-                    <SheetClose asChild>
-                        <Button variant="ghost" size="icon">
-                            <X className="h-4 w-4" />
-                            <span className="sr-only">Fechar</span>
-                        </Button>
-                    </SheetClose>
-                </div>
-                <nav className="flex flex-col gap-4 mt-8">
-                    {navLinks.map(link => (
-                    <SheetClose key={link.href} asChild>
-                        <Link href={link.href} className="text-lg text-foreground/80 transition-colors hover:text-foreground">
-                        {link.label}
+
+        <div className="flex-1 flex justify-end items-center gap-2">
+            <Button variant="ghost" size="icon" className={cn("hidden md:inline-flex hover:bg-white/10", !scrolled && "text-white")}>
+                <Search className="h-5 w-5" />
+                <span className="sr-only">Buscar</span>
+            </Button>
+            <Button variant="ghost" size="icon" className={cn("hidden md:inline-flex hover:bg-white/10", !scrolled && "text-white")}>
+                <User className="h-5 w-5" />
+                <span className="sr-only">Perfil</span>
+            </Button>
+            
+            <div className="md:hidden">
+                <Sheet>
+                <SheetTrigger asChild>
+                    <Button variant="ghost" size="icon" className={cn("hover:bg-white/10", !scrolled && "text-white")}>
+                    <Menu className="h-5 w-5" />
+                    <span className="sr-only">Abrir menu</span>
+                    </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="w-[280px]">
+                    <div className="flex flex-col h-full">
+                    <div className="flex items-center justify-between border-b pb-4">
+                        <Link href="/" className="flex items-center gap-2 font-headline text-lg font-bold">
+                        <Beer className="h-6 w-6 text-primary" />
+                        <span>Mineiro Cerveja</span>
                         </Link>
-                    </SheetClose>
-                    ))}
-                </nav>
-                </div>
-            </SheetContent>
-            </Sheet>
+                        <SheetClose asChild>
+                            <Button variant="ghost" size="icon">
+                                <X className="h-4 w-4" />
+                                <span className="sr-only">Fechar</span>
+                            </Button>
+                        </SheetClose>
+                    </div>
+                    <nav className="flex flex-col gap-4 mt-8">
+                        {navLinks.map(link => (
+                        <SheetClose key={link.href} asChild>
+                            <Link href={link.href} className="text-lg text-foreground/80 transition-colors hover:text-foreground">
+                            {link.label}
+                            </Link>
+                        </SheetClose>
+                        ))}
+                    </nav>
+                    <div className="mt-auto flex justify-center gap-2 border-t pt-4">
+                        <Button variant="outline" size="icon">
+                            <Search className="h-5 w-5" />
+                            <span className="sr-only">Buscar</span>
+                        </Button>
+                        <Button variant="outline" size="icon">
+                            <User className="h-5 w-5" />
+                            <span className="sr-only">Perfil</span>
+                        </Button>
+                    </div>
+                    </div>
+                </SheetContent>
+                </Sheet>
+            </div>
         </div>
       </div>
     </header>
@@ -373,3 +398,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
