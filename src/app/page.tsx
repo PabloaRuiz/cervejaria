@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Beer, Hop, Wheat, Calendar, MapPin, Wine } from 'lucide-react';
+import { Beer, Hop, Wheat, Calendar, MapPin, Wine, Menu, X } from 'lucide-react';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -12,6 +12,13 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel"
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetClose,
+} from "@/components/ui/sheet"
+
 
 import placeholderImages from '@/lib/placeholder-images.json';
 
@@ -92,7 +99,39 @@ const Header = () => {
             </Link>
           ))}
         </nav>
-        <Button className="md:hidden" size="sm">Menu</Button>
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="outline" size="icon" className="md:hidden">
+              <Menu className="h-4 w-4" />
+              <span className="sr-only">Abrir menu</span>
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left">
+            <div className="flex flex-col h-full">
+              <div className="flex items-center justify-between border-b pb-4">
+                <Link href="/" className="flex items-center gap-2 font-headline text-lg font-bold">
+                  <Beer className="h-6 w-6 text-primary" />
+                  <span>Mineiro Cerveja</span>
+                </Link>
+                 <SheetClose asChild>
+                    <Button variant="ghost" size="icon">
+                        <X className="h-4 w-4" />
+                        <span className="sr-only">Fechar</span>
+                    </Button>
+                </SheetClose>
+              </div>
+              <nav className="flex flex-col gap-4 mt-8">
+                {navLinks.map(link => (
+                  <SheetClose key={link.href} asChild>
+                    <Link href={link.href} className="text-lg text-foreground/80 transition-colors hover:text-foreground">
+                      {link.label}
+                    </Link>
+                  </SheetClose>
+                ))}
+              </nav>
+            </div>
+          </SheetContent>
+        </Sheet>
       </div>
     </header>
   );
@@ -182,7 +221,7 @@ const ProductsSection = () => {
         >
           <CarouselContent>
             {beers.map((beer, index) => (
-              <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/4">
+              <CarouselItem key={index} className="basis-full sm:basis-1/2 lg:basis-1/4">
                 <div className="p-1 h-full">
                   <Card key={beer.name} className="flex flex-col h-full overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
                     <CardHeader className="p-0 relative h-56">
@@ -191,7 +230,7 @@ const ProductsSection = () => {
                         alt={beer.image.description} 
                         fill
                         className="object-cover"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                         data-ai-hint={beer.image.imageHint} 
                       />
                     </CardHeader>
@@ -218,8 +257,8 @@ const ProductsSection = () => {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
+          <CarouselPrevious className="hidden sm:flex" />
+          <CarouselNext className="hidden sm:flex" />
         </Carousel>
       </div>
     </section>
