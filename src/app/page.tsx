@@ -1,6 +1,11 @@
+
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { Beer, Hop, Wheat, Calendar, MapPin, Wine, Menu, X } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { useScroll } from '@/hooks/use-scroll';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -78,6 +83,7 @@ const events = [
 
 
 const Header = () => {
+  const scrolled = useScroll(10);
   const navLinks = [
     { href: '#products', label: 'Nossas Cervejas' },
     { href: '#about', label: 'Nossa História' },
@@ -86,52 +92,61 @@ const Header = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-14 max-w-screen-2xl items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 font-headline text-lg font-bold">
-          <Beer className="h-6 w-6 text-primary" />
+    <header
+      className={cn(
+        "sticky top-0 z-50 w-full transition-all duration-300",
+        scrolled
+          ? "border-b border-border/60 bg-background/95 shadow-md backdrop-blur-xl"
+          : "bg-transparent"
+      )}
+    >
+      <div className="container flex h-16 max-w-screen-2xl items-center justify-between">
+        <Link href="/" className={cn("flex items-center gap-2 font-headline text-xl font-bold transition-colors", !scrolled && "text-white")}>
+          <Beer className="h-7 w-7 text-primary" />
           <span>Mineiro Cerveja</span>
         </Link>
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
+        <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
           {navLinks.map(link => (
-            <Link key={link.href} href={link.href} className="text-foreground/80 transition-colors hover:text-foreground">
+            <Link key={link.href} href={link.href} className={cn("transition-colors hover:text-primary", scrolled ? "text-foreground/80" : "text-white/90 hover:text-white")}>
               {link.label}
             </Link>
           ))}
         </nav>
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button variant="outline" size="icon" className="md:hidden">
-              <Menu className="h-4 w-4" />
-              <span className="sr-only">Abrir menu</span>
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="left">
-            <div className="flex flex-col h-full">
-              <div className="flex items-center justify-between border-b pb-4">
-                <Link href="/" className="flex items-center gap-2 font-headline text-lg font-bold">
-                  <Beer className="h-6 w-6 text-primary" />
-                  <span>Mineiro Cerveja</span>
-                </Link>
-                 <SheetClose asChild>
-                    <Button variant="ghost" size="icon">
-                        <X className="h-4 w-4" />
-                        <span className="sr-only">Fechar</span>
-                    </Button>
-                </SheetClose>
-              </div>
-              <nav className="flex flex-col gap-4 mt-8">
-                {navLinks.map(link => (
-                  <SheetClose key={link.href} asChild>
-                    <Link href={link.href} className="text-lg text-foreground/80 transition-colors hover:text-foreground">
-                      {link.label}
+        <div className="md:hidden">
+            <Sheet>
+            <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className={cn("hover:bg-white/10", !scrolled && "text-white")}>
+                <Menu className="h-5 w-5" />
+                <span className="sr-only">Abrir menu</span>
+                </Button>
+            </SheetTrigger>
+            <SheetContent side="left" className="w-[280px]">
+                <div className="flex flex-col h-full">
+                <div className="flex items-center justify-between border-b pb-4">
+                    <Link href="/" className="flex items-center gap-2 font-headline text-lg font-bold">
+                    <Beer className="h-6 w-6 text-primary" />
+                    <span>Mineiro Cerveja</span>
                     </Link>
-                  </SheetClose>
-                ))}
-              </nav>
-            </div>
-          </SheetContent>
-        </Sheet>
+                    <SheetClose asChild>
+                        <Button variant="ghost" size="icon">
+                            <X className="h-4 w-4" />
+                            <span className="sr-only">Fechar</span>
+                        </Button>
+                    </SheetClose>
+                </div>
+                <nav className="flex flex-col gap-4 mt-8">
+                    {navLinks.map(link => (
+                    <SheetClose key={link.href} asChild>
+                        <Link href={link.href} className="text-lg text-foreground/80 transition-colors hover:text-foreground">
+                        {link.label}
+                        </Link>
+                    </SheetClose>
+                    ))}
+                </nav>
+                </div>
+            </SheetContent>
+            </Sheet>
+        </div>
       </div>
     </header>
   );
@@ -140,7 +155,7 @@ const Header = () => {
 const HeroSection = () => {
   const heroImage = images.find(img => img.id === 'hero-barley')!;
   return (
-    <section className="relative h-[60vh] w-full">
+    <section className="relative h-[70vh] w-full -mt-16">
       <Image
         src={heroImage.imageUrl}
         alt={heroImage.description}
@@ -149,8 +164,8 @@ const HeroSection = () => {
         priority
         data-ai-hint={heroImage.imageHint}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
-      <div className="absolute inset-0 bg-black/30" />
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+      <div className="absolute inset-0 bg-black/40" />
       <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-primary-foreground p-4">
         <h1 className="font-headline text-5xl md:text-7xl font-bold drop-shadow-lg text-white">
           O Sabor Autêntico de Minas
@@ -345,7 +360,7 @@ const Footer = () => {
 
 export default function Home() {
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col bg-background">
       <Header />
       <main className="flex-grow">
         <HeroSection />
