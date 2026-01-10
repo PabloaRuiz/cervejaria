@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-barley",
+      "description": "A vast field of golden barley under a blue sky.",
+      "imageUrl": "https://images.unsplash.com/photo-1564070815626-e0a7eb925f17?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxiYXJsZXklMjBmaWVsZHxlbnwwfHx8fDE3NjgwNzIwMzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "barley field"
+    },
+    {
+      "id": "about-brewing",
+      "description": "Stainless steel brewing tanks in a modern brewery.",
+      "imageUrl": "https://images.unsplash.com/photo-1716623816154-82045bc02706?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxicmV3aW5nJTIwZXF1aXBtZW50fGVufDB8fHx8MTc2ODA4NzE3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "brewing equipment"
+    },
+    {
+      "id": "beer-ipa",
+      "description": "A glass of hazy IPA beer with a frothy head.",
+      "imageUrl": "https://images.unsplash.com/photo-1630446070374-df1ec648ac65?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxnbGFzcyUyMGJlZXJ8ZW58MHx8fHwxNzY4MDg3MTc4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "glass beer"
+    },
+    {
+      "id": "beer-stout",
+      "description": "A pint of dark stout beer with a creamy head on a wooden table.",
+      "imageUrl": "https://images.unsplash.com/photo-1620219365986-e27f8b86d3dd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkYXJrJTIwYmVlcnxlbnwwfHx8fDE3NjgwODcxNzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dark beer"
+    },
+    {
+      "id": "beer-pilsner",
+      "description": "A tall glass of crisp, clear pilsner beer.",
+      "imageUrl": "https://images.unsplash.com/photo-1629445021606-d397068f1deb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsaWdodCUyMGJlZXJ8ZW58MHx8fHwxNzY4MDg3MTc4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "light beer"
+    },
+    {
+      "id": "beer-amber",
+      "description": "A glass of amber ale with a warm, inviting color.",
+      "imageUrl": "https://images.unsplash.com/photo-1708166210399-eaaed06bfefc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhbWJlciUyMGFsZXxlbnwwfHx8fDE3NjgwODcxNzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "amber ale"
+    },
+    {
+      "id": "event-festival",
+      "description": "A crowd of people enjoying a beer festival on a sunny day.",
+      "imageUrl": "https://images.unsplash.com/photo-1545165230-00d5c6012a01?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxiZWVyJTIwZmVzdGl2YWx8ZW58MHx8fHwxNzY4MDg3MTc4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "beer festival"
+    },
+    {
+      "id": "event-tasting",
+      "description": "A flight of different beers ready for a tasting session.",
+      "imageUrl": "https://images.unsplash.com/photo-1584225064536-d0fbc0a10f18?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxiZWVyJTIwdGFzdGluZ3xlbnwwfHx8fDE3NjgwODcxNzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "beer tasting"
+    }
+  ]
 }
