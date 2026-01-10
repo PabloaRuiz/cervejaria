@@ -5,6 +5,13 @@ import { Beer, Hop, Wheat, Calendar, MapPin, Wine } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { BeerRecommendationTool } from '@/components/beer-recommendation-tool';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
 
 import placeholderImages from '@/lib/placeholder-images.json';
 
@@ -166,40 +173,54 @@ const ProductsSection = () => {
             De IPAs lupuladas a Stouts encorpadas, temos um rótulo para cada momento e paladar.
           </p>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {beers.map((beer) => (
-            <Card key={beer.name} className="flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
-              <CardHeader className="p-0 relative h-56">
-                <Image 
-                  src={beer.image.imageUrl} 
-                  alt={beer.image.description} 
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                  data-ai-hint={beer.image.imageHint} 
-                />
-              </CardHeader>
-              <CardContent className="p-4 flex-grow flex flex-col">
-                <CardTitle className="font-headline text-2xl text-primary">{beer.name}</CardTitle>
-                <CardDescription className="text-sm font-bold text-accent mb-2">{beer.style}</CardDescription>
-                <p className="text-foreground/80 text-sm flex-grow">{beer.description}</p>
-              </CardContent>
-              <CardFooter className="p-4 bg-muted/50">
-                <div className="text-xs w-full">
-                  <div className="flex items-center gap-2 font-bold mb-1">
-                    <Wine className="w-4 h-4 text-accent" />
-                    <span>Notas de Prova:</span>
-                  </div>
-                  <p className="text-foreground/70">{beer.tastingNotes}</p>
-                  <div className="flex items-center gap-2 font-bold mt-2">
-                    <Hop className="w-4 h-4 text-accent" />
-                    <span>ABV: {beer.abv}</span>
-                  </div>
+        <Carousel
+          opts={{
+            align: "start",
+            loop: true,
+          }}
+          className="w-full"
+        >
+          <CarouselContent>
+            {beers.map((beer, index) => (
+              <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/4">
+                <div className="p-1 h-full">
+                  <Card key={beer.name} className="flex flex-col h-full overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <CardHeader className="p-0 relative h-56">
+                      <Image 
+                        src={beer.image.imageUrl} 
+                        alt={beer.image.description} 
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                        data-ai-hint={beer.image.imageHint} 
+                      />
+                    </CardHeader>
+                    <CardContent className="p-4 flex-grow flex flex-col">
+                      <CardTitle className="font-headline text-2xl text-primary">{beer.name}</CardTitle>
+                      <CardDescription className="text-sm font-bold text-accent mb-2">{beer.style}</CardDescription>
+                      <p className="text-foreground/80 text-sm flex-grow">{beer.description}</p>
+                    </CardContent>
+                    <CardFooter className="p-4 bg-muted/50 mt-auto">
+                      <div className="text-xs w-full">
+                        <div className="flex items-center gap-2 font-bold mb-1">
+                          <Wine className="w-4 h-4 text-accent" />
+                          <span>Notas de Prova:</span>
+                        </div>
+                        <p className="text-foreground/70">{beer.tastingNotes}</p>
+                        <div className="flex items-center gap-2 font-bold mt-2">
+                          <Hop className="w-4 h-4 text-accent" />
+                          <span>ABV: {beer.abv}</span>
+                        </div>
+                      </div>
+                    </CardFooter>
+                  </Card>
                 </div>
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
       </div>
     </section>
   );
